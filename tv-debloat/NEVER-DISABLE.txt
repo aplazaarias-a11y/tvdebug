@@ -132,3 +132,28 @@ resoverlay
 
 # --- VPN (este usuario tiene NordVPN instalado) ----------------------------
 ^com\.android\.vpndialogs$
+
+# ============================================================================
+# XIAOMI / AMLOGIC  (Mi TV Stick, Xiaomi TV Stick 4K, Mi Box)
+# ============================================================================
+# Un stick NO tiene entradas HDMI ni sintonizador, asi que toda la parte de
+# "no rompas el menu Fuentes" de arriba no aplica. A cambio hay esto:
+
+# --- servicios propios de Xiaomi que SI hacen falta ------------------------
+^com\.xiaomi\.mitv\.sysrelated
+^com\.xiaomi\.mitv\.settings
+^com\.mitv\.leanbackcustomizer
+^com\.xiaomi\.mircs
+^com\.xiaomi\.mitv\.otaupgrade
+# ^^^ actualizaciones del sistema
+
+# --- SoC Amlogic (el chip de estos sticks) --------------------------------
+^com\.droidlogic
+^droidlogic
+^com\.amlogic\.
+# ^^^ droidlogic maneja salida de video, HDR y audio en Amlogic. Desactivarlo
+#     puede dejarte sin imagen o sin sonido por HDMI.
+
+# --- mando por Bluetooth del stick ----------------------------------------
+^com\.xiaomi\.bluetooth
+^com\.google\.android\.tv\.btservices

@@ -2,7 +2,13 @@
 # Funciones compartidas. No se ejecuta sola.
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ADB="${ADB:-adb}"
-TV="${TV:-192.168.178.86:5555}"
+
+# El aparato sale de device.conf, para poder usar el mismo toolkit con mas de
+# uno sin editar los scripts. Una variable TV= en el entorno manda sobre todo.
+DEVICE_IP=""; DEVICE_NAME=""
+[ -f "$DIR/device.conf" ] && . "$DIR/device.conf"
+TV="${TV:-${DEVICE_IP:-192.168.178.86}:5555}"
+case "$TV" in *:*) ;; *) TV="$TV:5555" ;; esac
 
 c_red()  { printf '\033[31m%s\033[0m\n' "$*"; }
 c_grn()  { printf '\033[32m%s\033[0m\n' "$*"; }

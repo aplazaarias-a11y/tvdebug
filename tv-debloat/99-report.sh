@@ -8,8 +8,21 @@ A="$DIR/measurements/antes"; B="$DIR/measurements/despues"
 
 # OJO: aqui habia '\s', que es una extension de GNU grep y NO funciona en
 # macOS (BSD grep). Hay que usar [[:space:]] o las filas salen todas n/d.
-kb() { grep -E "^[[:space:]]*$1:" "$2/meminfo.txt" 2>/dev/null | head -1 \
-       | grep -oE '[0-9,]+K' | head -1 | tr -d 'K,'; }
+# Primero /proc/meminfo (universal); si no esta, el dumpsys de siempre.
+kb() {
+  if [ -f "$2/procmeminfo.txt" ]; then
+    case "$1" in
+      "Total RAM") awk '/^MemTotal:/   {print $2; exit}' "$2/procmeminfo.txt" ;;
+      "Free RAM")  awk '/^MemAvailable:/{print $2; exit}' "$2/procmeminfo.txt" ;;
+      "Used RAM")  awk '/^MemTotal:/{t=$2} /^MemAvailable:/{a=$2}
+                        END {if (t && a) print t-a}' "$2/procmeminfo.txt" ;;
+      *) : ;;
+    esac
+    return
+  fi
+  grep -E "^[[:space:]]*$1:" "$2/meminfo.txt" 2>/dev/null | head -1 \
+    | grep -oE '[0-9,]+K' | head -1 | tr -d 'K,'
+}
 mb() { [ -n "${1:-}" ] && echo "$(( $1 / 1024 )) MB" || echo "n/d"; }
 
 echo "| Medida             | Antes      | Despues    | Diferencia   |"

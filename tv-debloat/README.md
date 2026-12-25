@@ -52,6 +52,34 @@ revisado sobre la lista real de la tele.
 El grupo 0 («sin clasificar») es el que importa: son los paquetes que el
 script no reconoce. **No se desactiva nada de ahí a ciegas.**
 
+## Usarlo con otro aparato (stick, Mi Box, otra tele)
+
+Edita `device.conf` y apunta a la IP del aparato nuevo. Nada mas: los scripts
+leen de ahi.
+
+```
+DEVICE_IP=192.168.178.42
+DEVICE_NAME="Xiaomi TV Stick 4K"
+```
+
+Los valores con espacios **van entre comillas**, o bash los toma por comandos.
+
+**Empieza siempre por el diagnostico, no por desactivar:**
+
+```bash
+./09-why-slow.sh
+```
+
+Dice si la lentitud viene del disco lleno, de la RAM o del procesador, y en
+cual de los tres casos el debloat sirve de algo. En un stick de 8 GB la causa
+numero uno suele ser el almacenamiento, y eso `pm disable-user` no lo arregla:
+hay que liberar espacio antes de tocar un solo paquete.
+
+`NEVER-DISABLE.txt` ya cubre Philips/TP Vision (`org.droidtv.*`),
+TCL (`com.tcl.*`), MediaTek y Xiaomi/Amlogic (`droidlogic`, que maneja la
+salida de video y audio por HDMI en estos sticks). Si el aparato es de otra
+marca, el grupo 0 de `02-triage.sh` te dira que paquetes no reconoce.
+
 ## Instalo una app nueva y no sale en la pantalla de inicio
 
 Normal, y no está roto nada. FLauncher no añade las apps nuevas a la cuadrícula
