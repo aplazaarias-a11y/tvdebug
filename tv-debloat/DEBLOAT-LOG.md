@@ -187,3 +187,52 @@ Si solo se quiere deshacer **la última tanda** porque algo se rompió
 ```bash
 ./revert-last-batch.sh
 ```
+
+
+---
+
+# Xiaomi TV Stick 4K (MDZ-24-AA) — segundo aparato
+
+## Resultado
+
+| Medida | Antes | Después |
+|---|---|---|
+| Disco libre | 572 MB | **2,1 GB** |
+| RAM disponible | 25% | 25% (sin cambio, no hacía falta) |
+| Paquetes desactivados | 0 | 0 |
+
+**No se desactivó ni un solo paquete, y fue la decisión correcta.**
+
+## Por qué el debloat no era la respuesta
+
+`09-why-slow.sh` midió 572 MB libres de 8 GB con la RAM al 25%. El cuello de
+botella era el almacenamiento, no la ejecución, y **`pm disable-user` no libera
+disco**: impide que un paquete se ejecute, pero sigue ocupando lo mismo.
+Replicar aquí el trabajo de la Philips habría costado una tarde sin mover la
+aguja.
+
+El reparto del disco lo confirmó: `Videos`, `Photos`, `Downloads` y `Audio` a
+0 MB — la hipótesis de las descargas offline era falsa — y una sola app de
+terceros instalada (Chrome, 94 MB) frente a 2764 MB de «App Size». Casi todo
+eran apps de sistema, que viven en una partición de solo lectura y no cuentan
+contra el disco del usuario. De ahí que el botón «Desinstalar» salga en gris:
+no hay nada que borrar sin reescribir el firmware.
+
+`11-find-updates.sh` no encontró ninguna actualización de app de sistema
+guardada en `/data`, así que tampoco había espacio recuperable por esa vía.
+
+## Qué funcionó
+
+1. `pm trim-caches` vía `10-free-space.sh`: **+413 MB** (572 → 1058 MB), sin
+   borrar ninguna app ni dato.
+2. El usuario desinstaló a mano las apps que no usaba: hasta **2,1 GB**.
+
+La velocidad se notó ya con los primeros 413 MB, lo que confirmó el
+diagnóstico antes de invertir más esfuerzo.
+
+## Pendiente, si alguna vez vuelve el problema
+
+La Play Store irá rellenando el disco sola con cada actualización. En un
+aparato de 8 GB eso deshace este trabajo en unos meses. Desactivar la
+actualización automática en la Play Store del stick es la única medida que
+hace duradero el resultado. No se llegó a aplicar.
