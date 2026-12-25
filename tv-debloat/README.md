@@ -64,6 +64,12 @@ DEVICE_NAME="Xiaomi TV Stick 4K"
 
 Los valores con espacios **van entre comillas**, o bash los toma por comandos.
 
+**Si el problema es el disco, `pm disable-user` no sirve de nada.** Desactivar
+un paquete impide que se ejecute, pero sigue ocupando el mismo espacio. Para
+liberar disco: `10-free-space.sh` (vacia caches, sin tocar tus datos) y
+`11-find-updates.sh` (encuentra actualizaciones de apps del sistema que se
+pueden revertir). El debloat solo rinde cuando el cuello de botella es la RAM.
+
 **Empieza siempre por el diagnostico, no por desactivar:**
 
 ```bash
